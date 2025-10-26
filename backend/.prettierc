@@ -1,0 +1,6 @@
+{
+    "singleQuote":false,
+    "bracketspacing":true,
+    "trailingComma":"es5",
+    "semi":true
+}

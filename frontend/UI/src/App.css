@@ -1,0 +1,26 @@
+/* ===== Ensure full-screen layout ===== */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #f5f7fb;
+  font-family: "Poppins", sans-serif;
+}
+
+/* The App container should always fill screen height */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Center all content when needed */
+.main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
