@@ -9,6 +9,8 @@ import Home from "./pages/Home.jsx";
 import PrivateRoute from "./components/PrivateRoute";
 import { getCurrentUser } from "./api/userAPI";
 import History from "./pages/History.jsx";
+import VideoGallery from "./pages/video.jsx";
+import PortfolioView from "./pages/PortfolioView.jsx";
 
 import "./App.css";
 
@@ -44,7 +46,12 @@ export default function App() {
         <main className="main-content">
           <Routes>
             {/* Home page */}
-            <Route path="/" element={<Home />} />
+            <Route path="/" 
+            element={<Home />} />
+             
+              <Route 
+            path="/about"
+             element={!user ? <Login setUser={setUser} /> : <Navigate to="/About" />}/>
 
             {/* Authentication routes */}
             <Route
@@ -55,6 +62,9 @@ export default function App() {
               path="/register"
               element={!user ? <Register /> : <Navigate to="/profile" />}
             />
+          
+            
+           
 
             {/* Protected profile page */}
             <Route
@@ -75,6 +85,18 @@ export default function App() {
                 </PrivateRoute>
               }
             />
+
+            <Route path="/PortfolioView" element={<PortfolioView/>} />
+
+            < Route
+            path="/VideoGallery"
+            element={
+              <PrivateRoute user={user} loading={loading}>
+                  <VideoGallery/>
+                </PrivateRoute>
+
+            }/>
+
           </Routes>
         </main>
 

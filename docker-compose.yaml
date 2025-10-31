@@ -1,0 +1,48 @@
+
+
+services:
+  mongo:
+    image: mongo:6
+    container_name: mern-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - mern-net
+
+  backend:
+    build: ./backend
+    container_name: mern-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - mongo
+    networks:
+      - mern-net
+
+  frontend:
+    build:
+      context: ./frontend/UI
+      dockerfile: Dockerfile
+    container_name: mern-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    volumes:
+      - ./frontend/UI:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - mern-net
+
+volumes:
+  mongo-data:
+
+networks:
+  mern-net:

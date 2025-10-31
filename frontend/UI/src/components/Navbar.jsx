@@ -20,13 +20,19 @@ export default function Navbar({ user, setUser }) {
       <div className="nav-links">
         {!user ? (
           <>
+           <Link to="/PortfolioView">Profile</Link>
             <Link to="/login">Login</Link>
             <Link to="/register">Register</Link>
+            <Link to="/about">About us</Link>
+          
+            
           </>
         ) : (
           <>
             <Link to="/profile">Profile</Link>
             <Link to="/history">History</Link> {/* ✅ Now it shows here */}
+            <Link to="/VideoGallery">Videoes</Link>
+            
             <button onClick={handleLogout}>Logout</button>
           </>
         )}

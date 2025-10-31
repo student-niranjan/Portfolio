@@ -41,3 +41,14 @@ export const addToHistory = (action) =>
       headers: { "Content-Type": "application/json" },
     }
   );
+// Upload a video (single file)
+export const uploadVideo = (formData) =>
+  API.post("/getvideo", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+
+// Get all videos
+export const getAllVideos = () => API.get("/getAllVideos");
+
+// Delete a specific video
+export const videoDelete = (id) => API.delete(`/videoDelete/${id}`);
