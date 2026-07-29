@@ -1,17 +1,17 @@
-class Apierror extends Error {
+class ApiError extends Error {
   constructor(
     statusCode,
-    message = "Something went wrong",
+    message = "error",
     errors = [],
     stack = ""
   ) {
-    super(message);
+    super(message); // Pass message to parent Error class
 
-    this.statusCode = statusCode;  // ✅ Save it
+    this.statusCode = statusCode;
     this.message = message;
-    this.data = null;
-    this.success = false;          // ✅ fix spelling
-    this.errors = errors;          // ✅ assign correctly
+    this.errors = errors;
+    this.success = false;
+    this.data = null; // you wrote 'date', I corrected to 'data'
 
     if (stack) {
       this.stack = stack;
@@ -21,4 +21,4 @@ class Apierror extends Error {
   }
 }
 
-export { Apierror };
+export default ApiError;

@@ -1,54 +1,60 @@
 import axios from "axios";
 
-// ✅ Axios instance with base URL and credentials
-const API = axios.create({
-  baseURL: "http://localhost:5000/api/v1/user", // Backend URL
-  withCredentials: true,                         // Send cookies automatically
+// ---------------- USER API ----------------
+
+const USER_API = axios.create({
+  baseURL: "http://localhost:5000/api/v1/user",
+  withCredentials: true,
 });
 
-// ------------------- Auth APIs -------------------
+// ---------------- VIDEO API ----------------
 
-// Register a new user (supports avatar & cover image)
+const VIDEO_API = axios.create({
+  baseURL: "http://localhost:5000/api/v1/video",
+  withCredentials: true,
+});
+
+// ================= USER =================
+
 export const registerUser = (formData) =>
-  API.post("/register", formData, {
-    headers: { "Content-Type": "multipart/form-data" }, // Required for files
+  USER_API.post("/register", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
   });
 
-// Login user with username/email + password
-export const loginUser = (data) => API.post("/login", data);
+export const loginUser = (data) => USER_API.post("/login", data);
 
-// Logout user (clears cookies on backend)
-export const logoutUser = () => API.post("/logout");
+export const logoutUser = () => USER_API.post("/logout");
 
-// Get current logged-in user (reads accessToken from cookies)
-export const getCurrentUser = () => API.get("/current");
+export const getCurrentUser = () => USER_API.get("/current");
 
-// Update user profile (supports avatar/cover image uploads)
 export const updateUser = (formData) =>
-  API.put("/update", formData, {
-    headers: { "Content-Type": "multipart/form-data" },
+  USER_API.put("/update", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
   });
 
- // Get all history for logged-in user
-export const getHistory = () => API.get("/getWatchHistory");
+export const getHistory = () => USER_API.get("/getWatchHistory");
 
-// Add a history entry (e.g., visit or create profile)
 export const addToHistory = (action) =>
-  API.post(
-    "/add",
-    { action },
-    {
-      headers: { "Content-Type": "application/json" },
-    }
-  );
-// Upload a video (single file)
+  USER_API.post("/add", { action });
+
+// ================= VIDEO =================
+
 export const uploadVideo = (formData) =>
-  API.post("/getvideo", formData, {
-    headers: { "Content-Type": "multipart/form-data" },
+  VIDEO_API.post("/getvideo", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
   });
 
-// Get all videos
-export const getAllVideos = () => API.get("/getAllVideos");
+export const getAllVideos = () =>
+  VIDEO_API.get("/getAllVideos");
 
-// Delete a specific video
-export const videoDelete = (id) => API.delete(`/videoDelete/${id}`);
+export const videoDelete = (id) =>
+  VIDEO_API.delete(`/videoDelete/${id}`);
+
+export const fetchData = () =>
+  VIDEO_API.get("/fetchdata");

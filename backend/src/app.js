@@ -25,7 +25,8 @@ import userRouter from "./routes/user.routes.js"
 import myRoute from "./routes/video.routes.js"
 
 //routes declaration
-app.use("/api/v1/user",userRouter);
-app.use("/api/v1/user",myRoute)
+app.use("/api/v1/user", userRouter);
+app.use("/api/v1/video", myRoute);
+
 //https://localhost/api/v1/user/register
 export default app; // when we used the  bracket that time we can export multiple app also import.;

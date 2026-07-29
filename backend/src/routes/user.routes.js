@@ -22,10 +22,12 @@ router.post("/logout", verifyJwt, logout);
 
 // ✅ Get currently logged-in user
 router.get("/current", verifyJwt, currentUser); // 👈 ADD THIS LINE
-router.get("/getuserChannel",getuserChannel)
+router.get("/getuserChannel",getuserChannel);
 
 router.post("/add",  verifyJwt, addwatcHistory);
 router.get("/getWatchHistory",  verifyJwt, getWatchHistory);
+
+
 
 
 export default router;

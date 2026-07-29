@@ -11,6 +11,7 @@ import { getCurrentUser } from "./api/userAPI";
 import History from "./pages/History.jsx";
 import VideoGallery from "./pages/video.jsx";
 import PortfolioView from "./pages/PortfolioView.jsx";
+import About from "./pages/About.jsx";
 
 import "./App.css";
 
@@ -50,8 +51,9 @@ export default function App() {
             element={<Home />} />
              
               <Route 
-            path="/about"
-             element={!user ? <Login setUser={setUser} /> : <Navigate to="/About" />}/>
+  path="/about"
+       element= {<About />}
+/>
 
             {/* Authentication routes */}
             <Route
@@ -62,9 +64,7 @@ export default function App() {
               path="/register"
               element={!user ? <Register /> : <Navigate to="/profile" />}
             />
-          
-            
-           
+
 
             {/* Protected profile page */}
             <Route

@@ -2,18 +2,21 @@ import "./home.css";
 
 export default function Home() {
   return (
-    <div className="home-container">
-      <div className="home-content">
-        <img
-          src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
-          alt="Portfolio Banner"
-          className="home-image"
-        />
-        <h1>Welcome to <span>My Dynamic Portfolio</span></h1>
-        <p>
-          Create your profile, upload your avatar and cover image, and manage your portfolio dynamically.
+    <div className="hero">
+      <div className="hero-overlay"></div>
+
+      <div className="hero-content">
+        <h1 className="hero-title">
+          Build Your <span>Dynamic Portfolio</span>
+        </h1>
+
+        <p className="hero-subtitle">
+          Create your profile, upload your avatar & cover image, and manage your portfolio with ease.
         </p>
-        <a href="/register" className="home-btn">Get Started</a>
+
+        <a href="/register" className="hero-btn">
+          Get Started
+        </a>
       </div>
     </div>
   );

@@ -23,7 +23,7 @@ export default function Navbar({ user, setUser }) {
            <Link to="/PortfolioView">Profile</Link>
             <Link to="/login">Login</Link>
             <Link to="/register">Register</Link>
-            <Link to="/about">About us</Link>
+            <Link to="/About">About Me</Link>
           
             
           </>

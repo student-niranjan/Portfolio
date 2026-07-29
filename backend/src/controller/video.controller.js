@@ -1,6 +1,6 @@
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/aynchandler.js";
-import { Apierror } from "../utils/Apierror.js";
+import  ApiError from "../utils/Apierror.js";
 import { Video } from "../models/video.model.js";
 import { uploadOnCloudinaryvideo,deleteVideo} from "../utils/cloudinary.js";
 
@@ -10,25 +10,25 @@ const getVideo = asyncHandler(async (req, res) => {
 
   // Validate input
   if ([title, description].some(val => !val || val.trim() === "")) {
-    throw new Apierror(401, "All fields are required");
+    throw new ApiError(401, "All fields are required");
   }
 
   // Check if video already exists
   const existvideo = await Video.findOne({ title });
   if (existvideo) {
-    throw new Apierror(402, "Video already exists");
+    throw new ApiError(402, "Video already exists");
   }
 
   // Get video file path from multer
   const videopath = req.file?.path;   // ✅ single("video") gives req.file
   if (!videopath) {
-    throw new Apierror(403, "Video file is required");
+    throw new ApiError(403, "Video file is required");
   }
 
   // Upload to Cloudinary
   const videocloud = await uploadOnCloudinaryvideo(videopath);
   if (!videocloud) {
-    throw new Apierror(404, "Cloudinary upload failed");
+    throw new ApiError(404, "Cloudinary upload failed");
   }
 
   const thumbnail=videocloud.eager?.[0]?.secure_url||null;
@@ -60,13 +60,13 @@ const videoDelete = asyncHandler(async (req, res) => {
 
   // 1. Validate id
   if (!id) {
-    throw new Apierror(400, "Video id is required");
+    throw new ApiError(400, "Video id is required");
   }
 
   // 2. Find video in DB
   const vid = await Video.findById(id);
   if (!vid) {
-    throw new Apierror(404, "Video not found");
+    throw new ApiError(404, "Video not found");
   }
 
   // 3. Delete from Cloudinary

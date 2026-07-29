@@ -1,5 +1,5 @@
 import { asyncHandler } from "../utils/aynchandler.js";  
-import { Apierror } from "../utils/Apierror.js";  
+import ApiError  from "../utils/Apierror.js";  
 import jwt from "jsonwebtoken";  
 import { User } from "../models/model.js";  
 
@@ -11,7 +11,7 @@ export const verifyJwt = asyncHandler(async (req, res, next) => {
       req.header("Authorization")?.replace("Bearer ", "");
 
     if (!token) {
-      throw new Apierror(401, "Unauthorized request");
+      throw new ApiError(401, "Unauthorized request");
     }
 
     // ✅ 2. Verify token
@@ -25,7 +25,7 @@ export const verifyJwt = asyncHandler(async (req, res, next) => {
     const user = await User.findById(userId).select("-password -refreshToken");
 
     if (!user) {
-      throw new Apierror(401, "Invalid user");
+      throw new ApiError(401, "Invalid user");
     }
 
     // ✅ 4. Attach user to request object
@@ -34,6 +34,6 @@ export const verifyJwt = asyncHandler(async (req, res, next) => {
     next();
   } catch (error) {
     // ✅ 5. Provide clear error for frontend
-    throw new Apierror(401, error?.message || "Invalid access token");
+    throw new ApiError(401, error?.message || "Invalid access token");
   }
 });
