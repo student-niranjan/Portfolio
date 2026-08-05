@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import "./Portfolio.css";
+import "./portfolio.css";
 import { fetchData } from "../api/videopAPI";
 
 function PortfolioView() {
