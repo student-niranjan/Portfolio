@@ -2,8 +2,8 @@ import axios from "axios";
 
 // Axios instance for VIDEO routes
 const VIDEO_API = axios.create({
-  baseURL: "http://localhost:5000/api/v1/video",
-  withCredentials: true, // Send cookies (accessToken)
+  baseURL: "https://portfolio-o8r8.onrender.com/api/v1/video",
+  withCredentials: true,
 });
 
 // Fetch basic data

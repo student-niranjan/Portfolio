@@ -1,16 +1,12 @@
 import axios from "axios";
 
-// ---------------- USER API ----------------
-
 const USER_API = axios.create({
-  baseURL: "http://localhost:5000/api/v1/user",
+  baseURL: "https://portfolio-o8r8.onrender.com/api/v1/user",
   withCredentials: true,
 });
 
-// ---------------- VIDEO API ----------------
-
 const VIDEO_API = axios.create({
-  baseURL: "http://localhost:5000/api/v1/video",
+  baseURL: "https://portfolio-o8r8.onrender.com/api/v1/video",
   withCredentials: true,
 });
 
